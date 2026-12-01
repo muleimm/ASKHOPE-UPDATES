@@ -1,0 +1,10 @@
+{
+  "version": "1.3.9",
+  "url": "https://raw.githubusercontent.com/muleimm/ASKHOPE-UPDATES/main/feed/hope-1.3.9.zip",
+  "notes": "# Hope Private 1.3.9\n\nFirst build of the private edition, cut from the public 1.3.9. Same app, same\naccount backend, with every route to the public website removed.\n\n- **No website links anywhere.** The login page has no *Create account* and no\n  *Forgot password*; the dashboard plan card has no *Manage plan*, *View plans*,\n  *Top up* or *Renew*; Settings has no *Manage subscription*. Accounts, plans,\n  credit top-ups and password resets are handled by your seller.\n- **Status still comes from the server.** Plan, licence status, credit balance\n  and expiry are unchanged, and the dashboard still says what a state means - it\n  now ends in \"contact your seller\" instead of a link.\n- **Its own update channel.** This build reads `ASKHOPE-UPDATES` and nothing from\n  the public feed, so it never upgrades itself into the public edition.\n- **Installs beside the public app.** Separate product id, its own folder, its\n  own shortcuts and its own state folder, so both can be present at once and\n  uninstall independently.\n\n## Updating\n\nIn-app updates work from this build onward. Nothing needs reinstalling by hand.\n\n## Still open\n\n- The binary is unsigned, so SmartScreen may ask once on first run.\n- Nothing rolls back automatically; a bad build is followed by a new release.",
+  "kid": "10ef0bdc",
+  "forced": false,
+  "minHope": "1.3.8",
+  "published_at": "2026-12-01T14:43:11Z",
+  "zip": { "name": "hope-1.3.9.zip", "sha256": "277987794aaa690fe7976e9187f76cd746a041e91224b71561e20215c8dbc6d0" }
+}
