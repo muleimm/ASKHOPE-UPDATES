@@ -1,0 +1,22 @@
+& {
+    $ErrorActionPreference = 'Stop'
+    $url = 'https://askhope-private.pages.dev/downloads/{{INSTALLER_FILENAME}}'
+    $expectedHash = '{{INSTALLER_SHA256}}'
+    $setup = Join-Path $env:TEMP ('HopePrivateSetup-' + [guid]::NewGuid().ToString('N') + '.exe')
+
+    Write-Host 'Downloading Hope Private...'
+    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $setup
+
+    if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne $expectedHash) {
+        throw 'Installer checksum mismatch. Setup was stopped.'
+    }
+
+    Set-Content -LiteralPath $setup -Stream Zone.Identifier -Encoding ASCII -Value @(
+        '[ZoneTransfer]'
+        'ZoneId=3'
+        ('HostUrl=' + $url)
+    )
+
+    Write-Host 'Checksum verified. Opening Hope Private Setup...'
+    Start-Process -FilePath $setup -Wait
+}

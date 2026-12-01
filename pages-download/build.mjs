@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -21,6 +21,10 @@ export async function build(fetchRelease = fetch, output = new URL('./dist/', im
  await mkdir(downloads, { recursive: true });
  await copyFile(new URL('./index.html', import.meta.url), new URL('index.html', output));
  await copyFile(new URL('./_headers', import.meta.url), new URL('_headers', output));
+ const script = await readFile(new URL('./install.ps1.template', import.meta.url), 'utf8');
+ await writeFile(new URL('install.ps1', output), script
+  .replace('{{INSTALLER_FILENAME}}', filename)
+  .replace('{{INSTALLER_SHA256}}', expectedSha256));
  await writeFile(new URL(filename, downloads), bytes);
  console.log('Packaged the verified Windows installer for Cloudflare Pages.');
 }

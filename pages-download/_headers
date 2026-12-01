@@ -2,3 +2,8 @@
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="AskHopePrivateSetup-1.3.9.exe"
   X-Content-Type-Options: nosniff
+
+/install.ps1
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache
