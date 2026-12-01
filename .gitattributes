@@ -1,3 +1,5 @@
 # Everything under feed/ is signed byte-for-byte. Git must never normalise it:
 # a CRLF rewrite after signing breaks every install's verification.
 feed/** -text
+
+install.ps1 -text
