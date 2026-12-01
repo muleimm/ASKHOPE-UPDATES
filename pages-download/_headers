@@ -1,6 +1,6 @@
-/downloads/AskHopePrivateSetup-1.3.9.exe
+/downloads/{{INSTALLER_FILENAME}}
   Content-Type: application/octet-stream
-  Content-Disposition: attachment; filename="AskHopePrivateSetup-1.3.9.exe"
+  Content-Disposition: attachment; filename="{{INSTALLER_FILENAME}}"
   X-Content-Type-Options: nosniff
 
 /install.ps1
