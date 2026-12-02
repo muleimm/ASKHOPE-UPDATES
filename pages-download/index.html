@@ -27,19 +27,19 @@
   p { margin: 0; color: #53565b; }
   footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dedfe1; }
   .contact-button {
-   display: inline-flex;
-   align-items: center;
-   min-height: 2.75rem;
+   width: fit-content;
    margin-top: .85rem;
-   padding-inline: 1rem;
+   padding: .6rem 1rem;
    border-radius: .5rem;
    background: #202124;
    color: #fff;
    font-weight: 600;
-   text-decoration: none;
+   cursor: pointer;
   }
   .contact-button:hover { background: #3c4043; }
   .contact-button:focus-visible { outline: 2px solid #202124; outline-offset: 3px; }
+  .contact-list { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
+  .contact-list a { color: inherit; overflow-wrap: anywhere; }
  </style>
 </head>
 <body>
@@ -48,7 +48,12 @@
   <p>Hope Private is a Windows study app for students with a managed account. Sign in with the username and password you were given.</p>
   <footer>
    <p>Email me for access, setup instructions, or help with your account.</p>
-   <a class="contact-button" href="mailto:askhopeai@gmail.com">Contact me</a>
+   <details>
+    <summary class="contact-button">Contact me</summary>
+    <ul class="contact-list">
+     <li>Email <a href="mailto:askhopeai@gmail.com">askhopeai@gmail.com</a></li>
+    </ul>
+   </details>
   </footer>
  </main>
 </body>
