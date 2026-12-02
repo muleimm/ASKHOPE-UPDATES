@@ -24,19 +24,32 @@
    line-height: 1.08;
    letter-spacing: -.045em;
   }
-  h2 { margin: 0 0 .4rem; font-size: 1rem; }
   p { margin: 0; color: #53565b; }
-  section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dedfe1; }
+  footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dedfe1; }
+  .contact-button {
+   display: inline-flex;
+   align-items: center;
+   min-height: 2.75rem;
+   margin-top: .85rem;
+   padding-inline: 1rem;
+   border-radius: .5rem;
+   background: #202124;
+   color: #fff;
+   font-weight: 600;
+   text-decoration: none;
+  }
+  .contact-button:hover { background: #3c4043; }
+  .contact-button:focus-visible { outline: 2px solid #202124; outline-offset: 3px; }
  </style>
 </head>
 <body>
  <main>
   <h1>Hope Private</h1>
   <p>Hope Private is a Windows study app for students with a managed account. Sign in with the username and password you were given.</p>
-  <section aria-labelledby="contact">
-   <h2 id="contact">Need help?</h2>
-   <p>Contact the person who invited you for access, setup instructions, or help with your account.</p>
-  </section>
+  <footer>
+   <p>Email me for access, setup instructions, or help with your account.</p>
+   <a class="contact-button" href="mailto:askhopeai@gmail.com">Contact me</a>
+  </footer>
  </main>
 </body>
 </html>
