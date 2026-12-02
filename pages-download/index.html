@@ -3,85 +3,40 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>Hope Private · Installation</title>
- <meta name="description" content="Install Hope Private on Windows and sign in with the credentials you were given.">
+ <title>Hope Private</title>
+ <meta name="description" content="Hope Private is a Windows study app for students with a managed account.">
  <style>
-  :root { color-scheme: light; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #f6f8fa; }
-  body { margin: 0; padding: clamp(12px, 4vw, 40px); }
-  article { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding: clamp(18px, 5vw, 44px); border: 1px solid #d0d7de; border-radius: 8px; background: #fff; overflow-wrap: anywhere; }
-  h1, h2, h3 { margin: 24px 0 16px; line-height: 1.25; font-weight: 650; }
-  h1 { margin-top: 0; font-size: 2em; }
-  h2 { font-size: 1.5em; }
-  h3 { font-size: 1.22em; }
-  h1, h2 { padding-bottom: .3em; border-bottom: 1px solid #d8dee4; }
-  p, ul, blockquote, pre { margin: 0 0 16px; }
-  ul { padding-left: 1.8em; }
-  li + li { margin-top: .3em; }
-  a { color: #0969da; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #0969da; outline-offset: 3px; }
-  code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .875em; }
-  :not(pre) > code { padding: .17em .35em; border-radius: 5px; background: #eff1f3; }
-  pre { padding: 16px; border-radius: 6px; background: #f6f8fa; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .code-block { position: relative; }
-  .code-block pre { padding-right: 75px; }
-  .code-block button { position: absolute; top: 8px; right: 8px; padding: 4px 10px; border: 1px solid #d0d7de; border-radius: 6px; color: inherit; font: inherit; font-size: .8rem; background: white; cursor: pointer; }
-  .code-block button:hover { background: #eef1f4; }
-  blockquote { padding: 0 1em; border-left: 4px solid #d0d7de; color: #59636e; }
-  [role="status"]:empty { display: none; }
+  :root {
+   color-scheme: light;
+   font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+   color: #202124;
+   background: #fafafa;
+  }
+  body { margin: 0; }
+  main {
+   max-width: 35rem;
+   margin-inline: auto;
+   padding: clamp(3rem, 13vh, 8rem) clamp(1.5rem, 6vw, 3rem) 3rem;
+  }
+  h1 {
+   margin: 0 0 1rem;
+   font-size: clamp(2.5rem, 7vw, 4rem);
+   line-height: 1.08;
+   letter-spacing: -.045em;
+  }
+  h2 { margin: 0 0 .4rem; font-size: 1rem; }
+  p { margin: 0; color: #53565b; }
+  section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dedfe1; }
  </style>
 </head>
 <body>
  <main>
-  <article>
-   <h1>Hope Private — release binaries</h1>
-   <p>Download <strong>Hope Private</strong>, the Windows edition shared with selected customers.</p>
-
-   <h2>How to Install</h2>
-   <p>Install Hope Private from Command Prompt with one command.</p>
-
-   <h3>1 — Open Command Prompt</h3>
-   <p>Press <strong>Win + R</strong>, type <code>cmd</code>, and press Enter. You can also search for <strong>Command Prompt</strong> in the Start menu.</p>
-
-   <h3>2 — Paste the Install Command</h3>
-   <p>Copy the command below and paste it into Command Prompt. It downloads the installer from this site, checks its SHA-256 checksum, and opens Setup.</p>
-   <div class="code-block">
-    <pre><code id="download-command">powershell -Command "irm https://askhope-private.pages.dev/install.ps1 | iex"</code></pre>
-    <button type="button" id="copy-command" aria-label="Copy the install command">Copy</button>
-   </div>
-   <p id="copy-status" role="status"></p>
-
-   <h3>3 — Press Enter</h3>
-   <p>Press <strong>Enter</strong> and follow the Windows setup prompts. When setup finishes, open <strong>Hope Private</strong> from the desktop shortcut and sign in with the username and password you were given.</p>
-   <blockquote>
-    <p><strong>Prefer a manual download?</strong> Click <a href="/downloads/{{INSTALLER_FILENAME}}" download>Download for Windows</a> ({{SIZE_MB}} MB), then run the installer from your Downloads folder.</p>
-   </blockquote>
-
-   <h2>Details</h2>
-   <ul>
-    <li><strong>Requirements:</strong> 64-bit Windows 10 or 11.</li>
-    <li><strong>Install location:</strong> <code>C:\Program Files\Hope Private</code></li>
-    <li><strong>Uninstall:</strong> Open Settings, go to Apps, and select Hope Private.</li>
-    <li><strong>Verify your download:</strong> SHA-256 of <code>{{INSTALLER_FILENAME}}</code> is <code>{{INSTALLER_SHA256}}</code>.</li>
-   </ul>
-
-   <h2>Release {{VERSION}}</h2>
-   <ul>
-    <li>Account setup, credits, and password resets are handled by the person who provided your credentials.</li>
-    <li>The app shows your remaining credits and access expiry.</li>
-    <li>Hope Private has its own Windows installation and update channel.</li>
-   </ul>
-  </article>
+  <h1>Hope Private</h1>
+  <p>Hope Private is a Windows study app for students with a managed account. Sign in with the username and password you were given.</p>
+  <section aria-labelledby="contact">
+   <h2 id="contact">Need help?</h2>
+   <p>Contact the person who invited you for access, setup instructions, or help with your account.</p>
+  </section>
  </main>
- <script>
-  document.getElementById('copy-command').addEventListener('click', async () => {
-   const status = document.getElementById('copy-status');
-   try {
-    await navigator.clipboard.writeText(document.getElementById('download-command').textContent);
-    status.textContent = 'Command copied.';
-   } catch {
-    status.textContent = 'Select and copy the command, or use the download link below.';
-   }
-  });
- </script>
 </body>
 </html>

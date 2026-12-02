@@ -41,7 +41,12 @@ export async function build(
 
  const downloads = new URL('downloads/',output);
  await mkdir(downloads,{recursive:true});
- const templates = [['index.html','index.html'],['_headers','_headers'],['install.ps1.template','install.ps1']];
+ const templates = [
+  ['index.html', 'index.html'],
+  ['instructions.html', 'instructions.html'],
+  ['_headers', '_headers'],
+  ['install.ps1.template', 'install.ps1'],
+ ];
  for (const [source,destination] of templates) {
   const template = await readFile(new URL(source,root),'utf8');
   const text = template.replaceAll('{{INSTALLER_FILENAME}}',filename)
