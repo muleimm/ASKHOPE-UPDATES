@@ -5,41 +5,71 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Hope Private</title>
  <meta name="description" content="Hope Private is a Windows study app for students with a managed account.">
+ <meta name="theme-color" content="#17362f">
  <style>
   :root {
    color-scheme: light;
    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-   color: #202124;
-   background: #fafafa;
+   color: #15312a;
+   background: #17362f;
   }
-  body { margin: 0; }
+  body {
+   box-sizing: border-box;
+   display: grid;
+   place-items: center;
+   min-height: 100vh;
+   min-height: 100svh;
+   margin: 0;
+   padding: clamp(1rem, 5vw, 4rem);
+   background: radial-gradient(ellipse at top left, #365c4c, transparent 65%),
+    linear-gradient(145deg, #17362f, #0e241f);
+  }
   main {
-   max-width: 35rem;
-   margin-inline: auto;
-   padding: clamp(3rem, 13vh, 8rem) clamp(1.5rem, 6vw, 3rem) 3rem;
+   box-sizing: border-box;
+   width: min(100%, 48rem);
+   padding: clamp(1.5rem, 6vw, 4.5rem);
+   border: 1px solid #ded7c5;
+   border-radius: 1.25rem;
+   background: #fbf8ef;
+   box-shadow: 0 1.5rem 5rem #08171366;
+  }
+  main::before {
+   display: block;
+   width: 3rem;
+   height: 3px;
+   margin-bottom: 1.3rem;
+   background: #987341;
+   content: "";
   }
   h1 {
    margin: 0 0 1rem;
-   font-size: clamp(2.5rem, 7vw, 4rem);
-   line-height: 1.08;
-   letter-spacing: -.045em;
+   font: 400 clamp(2.5rem, 8vw, 5.5rem)/1.03 Georgia, "Times New Roman", serif;
+   letter-spacing: -.05em;
+   text-wrap: balance;
   }
-  p { margin: 0; color: #53565b; }
-  footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #dedfe1; }
+  p { margin: 0; color: #465850; }
+  main > p { max-width: 43ch; font-size: clamp(1rem, 2.5vw, 1.125rem); }
+  footer {
+   margin-top: clamp(1.75rem, 5vw, 3rem);
+   padding: clamp(1rem, 3vw, 1.5rem);
+   border: 1px solid #dce3d8;
+   border-radius: .75rem;
+   background: #eff2e9;
+  }
   .contact-button {
    width: fit-content;
    margin-top: .85rem;
    padding: .6rem 1rem;
-   border-radius: .5rem;
-   background: #202124;
+   border-radius: 2rem;
+   background: #244b3e;
    color: #fff;
    font-weight: 600;
    cursor: pointer;
   }
-  .contact-button:hover { background: #3c4043; }
-  .contact-button:focus-visible { outline: 2px solid #202124; outline-offset: 3px; }
+  .contact-button:hover { background: #15312a; }
+  :where(summary, a):focus-visible { outline: 2px solid #244b3e; outline-offset: 4px; }
   .contact-list { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
-  .contact-list a { color: inherit; overflow-wrap: anywhere; }
+  .contact-list a { color: #244b3e; text-underline-offset: .18em; overflow-wrap: anywhere; }
  </style>
 </head>
 <body>
