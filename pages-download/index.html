@@ -20,14 +20,14 @@
    min-height: 100vh;
    min-height: 100svh;
    margin: 0;
-   padding: clamp(1rem, 5vw, 4rem);
+   padding: clamp(.75rem, 3vw, 2.5rem);
    background: radial-gradient(ellipse at top left, #365c4c, transparent 65%),
     linear-gradient(145deg, #17362f, #0e241f);
   }
   main {
    box-sizing: border-box;
-   width: min(100%, 48rem);
-   padding: clamp(1.5rem, 6vw, 4.5rem);
+   width: min(100%, 62rem);
+   padding: clamp(1rem, 4vw, 3rem);
    border: 1px solid #ded7c5;
    border-radius: 1.25rem;
    background: #fbf8ef;
@@ -37,29 +37,35 @@
    display: block;
    width: 3rem;
    height: 3px;
-   margin-bottom: 1.3rem;
+   margin-bottom: .75rem;
    background: #987341;
    content: "";
   }
   h1 {
-   margin: 0 0 1rem;
-   font: 400 clamp(2.5rem, 8vw, 5.5rem)/1.03 Georgia, "Times New Roman", serif;
+   margin: 0 0 .75rem;
+   font: 400 clamp(2.25rem, 6vw, 4.5rem)/1.05 Georgia, "Times New Roman", serif;
    letter-spacing: -.05em;
    text-wrap: balance;
   }
   p { margin: 0; color: #465850; }
-  main > p { max-width: 43ch; font-size: clamp(1rem, 2.5vw, 1.125rem); }
-  main > p + p { margin-top: 1rem; }
+  main > p { max-width: 72ch; font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.5; }
+  main > p + p { margin-top: .7rem; }
   footer {
-   margin-top: clamp(1.75rem, 5vw, 3rem);
-   padding: clamp(1rem, 3vw, 1.5rem);
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: .65rem 1rem;
+   margin-top: clamp(1rem, 3vw, 1.5rem);
+   padding: .75rem 1rem;
    border: 1px solid #dce3d8;
    border-radius: .75rem;
    background: #eff2e9;
   }
   .contact-button {
    width: fit-content;
-   margin-top: .85rem;
+   box-sizing: border-box;
+   min-height: 2.75rem;
    padding: .6rem 1rem;
    border-radius: 2rem;
    background: #244b3e;
@@ -71,6 +77,14 @@
   :where(summary, a):focus-visible { outline: 2px solid #244b3e; outline-offset: 4px; }
   .contact-list { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
   .contact-list a { color: #244b3e; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  @media (max-width: 37.5rem) {
+   body { padding: .625rem; }
+   main { padding: .9rem; border-radius: .9rem; }
+   main > p { line-height: 1.4; }
+   footer { display: grid; justify-content: stretch; padding: .65rem .75rem; }
+   footer > p { line-height: 1.35; }
+   .contact-button { width: auto; }
+  }
  </style>
 </head>
 <body>
