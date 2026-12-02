@@ -77,6 +77,20 @@
   :where(summary, a):focus-visible { outline: 2px solid #244b3e; outline-offset: 4px; }
   .contact-list { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
   .contact-list a { color: #244b3e; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  .exam-guide { margin-top: .85rem; }
+  .exam-guide summary {
+   padding: .65rem .75rem;
+   border: 1px solid #dce3d8;
+   border-radius: .5rem;
+   color: #244b3e;
+   font-weight: 600;
+   line-height: 1.35;
+   cursor: pointer;
+  }
+  .exam-guide dl { margin: .75rem 0; }
+  .exam-guide dt { margin-top: .5rem; font-weight: 600; }
+  .exam-guide dd { margin: 0; color: #465850; }
+  .exam-guide > p { font-size: .9375rem; }
   @media (max-width: 37.5rem) {
    body { padding: .625rem; }
    main { padding: .9rem; border-radius: .9rem; }
@@ -93,6 +107,18 @@
   <p><strong>Feeling stuck or unprepared for your remote proctored exams? We’ve got you.</strong></p>
   <p>Hope is a privately shared, invisible Windows app that can be used for studying and taking online proctored exams. It works for HESI, ATI TEAS, or any other proctored exams. It is completely invisible to the proctoring software, the online proctor, and screen sharing.</p>
   <p>We offer pay-after-use terms, so you only pay after you have used it.</p>
+  <details class="exam-guide">
+   <summary>Nursing exams, real estate exams, and proctoring platforms</summary>
+   <dl>
+    <dt>Nursing exam prep</dt>
+    <dd>ATI TEAS, HESI A2, NCLEX-RN, and NCLEX-PN.</dd>
+    <dt>U.S. real estate exam prep</dt>
+    <dd>State salesperson and broker licensing exams, including national and state-specific sections where applicable.</dd>
+    <dt>Proctoring platforms and secure browsers</dt>
+    <dd>Proctorio, ProctorU, Honorlock, Respondus LockDown Browser and Monitor, Pearson VUE OnVUE, PSI Bridge, ExamSoft Examplify and ExamMonitor, and Safe Exam Browser.</dd>
+   </dl>
+   <p>Check your exam sponsor for the testing format and rules.</p>
+  </details>
   <footer>
    <p>Email me for access, setup instructions, or help with your account.</p>
    <details>
