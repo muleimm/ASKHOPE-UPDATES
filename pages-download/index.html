@@ -5,13 +5,26 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Hope Private</title>
  <meta name="description" content="Hope Private is a privately shared Windows app with pay-after-use terms.">
- <meta name="theme-color" content="#17362f">
+ <meta name="theme-color" content="#1565ff">
  <style>
+  @font-face {
+   font-family: Inter;
+   src: url("https://askhopeai.com/assets/InterVariable.woff2") format("woff2");
+   font-weight: 100 900;
+   font-style: normal;
+   font-display: swap;
+  }
   :root {
    color-scheme: light;
-   font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-   color: #15312a;
-   background: #17362f;
+   --hope-navy: #0a1b33;
+   --hope-blue: #1565ff;
+   --hope-blue-dark: #1052d6;
+   --hope-canvas: #f2f5f9;
+   --hope-line: #dce5f0;
+   --hope-muted: #50627a;
+   font: 16px/1.55 Inter, "Segoe UI", Arial, sans-serif;
+   color: var(--hope-navy);
+   background: var(--hope-canvas);
   }
   body {
    box-sizing: border-box;
@@ -21,33 +34,35 @@
    min-height: 100svh;
    margin: 0;
    padding: clamp(.75rem, 3vw, 2.5rem);
-   background: radial-gradient(ellipse at top left, #365c4c, transparent 65%),
-    linear-gradient(145deg, #17362f, #0e241f);
+   background: linear-gradient(125deg, #f4f7fc, #f0f6ff);
   }
   main {
    box-sizing: border-box;
    width: min(100%, 62rem);
    padding: clamp(1rem, 4vw, 3rem);
-   border: 1px solid #ded7c5;
-   border-radius: 1.25rem;
-   background: #fbf8ef;
-   box-shadow: 0 1.5rem 5rem #08171366;
+   border: 1px solid var(--hope-line);
+   border-radius: .75rem;
+   background: #fff;
+   box-shadow: 0 1px 2px #0a1b3304, 0 8px 24px -12px #0a1b3314;
   }
   main::before {
    display: block;
    width: 3rem;
    height: 3px;
    margin-bottom: .75rem;
-   background: #987341;
+   background: var(--hope-blue);
    content: "";
   }
   h1 {
    margin: 0 0 .75rem;
-   font: 400 clamp(2.25rem, 6vw, 4.5rem)/1.05 Georgia, "Times New Roman", serif;
+   font-size: clamp(2.125rem, 5vw, 3.375rem);
+   font-weight: 730;
+   line-height: 1.12;
    letter-spacing: -.05em;
    text-wrap: balance;
   }
-  p { margin: 0; color: #465850; }
+  p { margin: 0; color: var(--hope-muted); }
+  main > p > strong { color: var(--hope-navy); }
   main > p { max-width: 72ch; font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.5; }
   main > p + p { margin-top: .7rem; }
   footer {
@@ -58,38 +73,38 @@
    gap: .65rem 1rem;
    margin-top: clamp(1rem, 3vw, 1.5rem);
    padding: .75rem 1rem;
-   border: 1px solid #dce3d8;
+   border: 1px solid var(--hope-line);
    border-radius: .75rem;
-   background: #eff2e9;
+   background: #eef4ff;
   }
   .contact-button {
    width: fit-content;
    box-sizing: border-box;
    min-height: 2.75rem;
    padding: .6rem 1rem;
-   border-radius: 2rem;
-   background: #244b3e;
+   border-radius: .5rem;
+   background: var(--hope-blue);
    color: #fff;
    font-weight: 600;
    cursor: pointer;
   }
-  .contact-button:hover { background: #15312a; }
-  :where(summary, a):focus-visible { outline: 2px solid #244b3e; outline-offset: 4px; }
+  .contact-button:hover { background: var(--hope-blue-dark); }
+  :where(summary, a):focus-visible { outline: 2px solid var(--hope-blue); outline-offset: 4px; }
   .contact-list { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
-  .contact-list a { color: #244b3e; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  .contact-list a { color: var(--hope-blue-dark); text-underline-offset: .18em; overflow-wrap: anywhere; }
   .exam-guide { margin-top: .85rem; }
   .exam-guide summary {
    padding: .65rem .75rem;
-   border: 1px solid #dce3d8;
+   border: 1px solid var(--hope-line);
    border-radius: .5rem;
-   color: #244b3e;
+   color: var(--hope-blue-dark);
    font-weight: 600;
    line-height: 1.35;
    cursor: pointer;
   }
   .exam-guide dl { margin: .75rem 0; }
   .exam-guide dt { margin-top: .5rem; font-weight: 600; }
-  .exam-guide dd { margin: 0; color: #465850; }
+  .exam-guide dd { margin: 0; color: var(--hope-muted); }
   .exam-guide > p { font-size: .9375rem; }
   @media (max-width: 37.5rem) {
    body { padding: .625rem; }
@@ -103,7 +118,7 @@
    margin-top: .85rem;
    padding: .65rem 0 .25rem;
    overflow-x: auto;
-   border-top: 1px solid #ded7c5;
+   border-top: 1px solid var(--hope-line);
   }
   .brand-strip ul {
    display: flex;
@@ -121,13 +136,13 @@
    align-content: start;
    flex: 0 0 4.1rem;
    gap: .3rem;
-   color: #465850;
+   color: var(--hope-muted);
    font-size: .6875rem;
    line-height: 1.2;
    text-align: center;
   }
   .brand-strip img { object-fit: contain; }
-  .brand-strip:focus-visible { outline: 2px solid #244b3e; outline-offset: 3px; }
+  .brand-strip:focus-visible { outline: 2px solid var(--hope-blue); outline-offset: 3px; }
  </style>
 </head>
 <body>
