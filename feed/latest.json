@@ -1,10 +1,10 @@
 {
-  "version": "1.3.9",
-  "url": "https://raw.githubusercontent.com/muleimm/ASKHOPE-UPDATES/main/feed/hope-1.3.9.zip",
-  "notes": "# Hope Private 1.3.9\n\nFirst build of the private edition, cut from the public 1.3.9. Same app, same\naccount backend, with every route to the public website removed.\n\n- **No website links anywhere.** The login page has no *Create account* and no\n  *Forgot password*; the dashboard plan card has no *Manage plan*, *View plans*,\n  *Top up* or *Renew*; Settings has no *Manage subscription*. Accounts, plans,\n  credit top-ups and password resets are handled by your seller.\n- **Status still comes from the server.** Plan, licence status, credit balance\n  and expiry are unchanged, and the dashboard still says what a state means - it\n  now ends in \"contact your seller\" instead of a link.\n- **Its own update channel.** This build reads `ASKHOPE-UPDATES` and nothing from\n  the public feed, so it never upgrades itself into the public edition.\n- **Installs beside the public app.** Separate product id, its own folder, its\n  own shortcuts and its own state folder, so both can be present at once and\n  uninstall independently.\n\n## Updating\n\nIn-app updates work from this build onward. Nothing needs reinstalling by hand.\n\n## Still open\n\n- The binary is unsigned, so SmartScreen may ask once on first run.\n- Nothing rolls back automatically; a bad build is followed by a new release.",
+  "version": "1.3.10",
+  "url": "https://raw.githubusercontent.com/muleimm/ASKHOPE-UPDATES/main/feed/hope-1.3.10.zip",
+  "notes": "# Hope Private 1.3.10\n\nCopy and layout pass. No behaviour changes.\n\n- **The login page leads with the exam use case.** \"Your AI study companion.\"\n  became \"Your Invisible Edge for Proctored Exams.\", and the tagline now wraps\n  instead of running past the form on a narrow window.\n- **The dashboard says what to do, not what it is.** \"Your AI Study Assistant\"\n  became \"Your Invisible Edge for Proctored Exams.\".\n- **Study notes card rewritten.** It now covers the overlay being invisible to\n  proctoring software, live proctors and screen-share; the pre-exam setup; and\n  `Alt+/` / \"Ask Hope\" / `Ctrl+Enter`. The heading is gone and the lines run\n  together, so the card is roughly 80 px shorter at 100% scaling.\n- **Suspension guidance moved to Plan & Credits.** A restricted plan no longer\n  repeats \"contact your seller\" under the Start button.\n\n## Updating\n\nIn-app updates carry on from this build. Nothing needs reinstalling by hand.",
   "kid": "10ef0bdc",
   "forced": false,
   "minHope": "1.3.8",
-  "published_at": "2026-12-01T15:06:52Z",
-  "zip": { "name": "hope-1.3.9.zip", "sha256": "277987794aaa690fe7976e9187f76cd746a041e91224b71561e20215c8dbc6d0" }
+  "published_at": "2026-12-02T09:59:02Z",
+  "zip": { "name": "hope-1.3.10.zip", "sha256": "081141b7e4ff5f62ce36de8ba5106cd0e96933df642305b96dbaccd6b64f4d57" }
 }

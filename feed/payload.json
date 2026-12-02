@@ -4,7 +4,7 @@
     { "name": "MicrosoftEdgeWebView2RuntimeInstaller.exe", "sha256": "32b9a5803be0d338b20f3faf9bd0932bead82320158c03d3807eddca081494b4" },
     { "name": "MinHook.x64.dll", "sha256": "bddd6adaee8ab13eabaa7c73c97718cee1437db2054ca713ec7cc86e8002a300" },
     { "name": "MinHook.x86.dll", "sha256": "1f28d13b8133551c8896cc556db768c94ebfaae0ad38e86719f3151f7b4ce1fc" },
-    { "name": "svchost.exe", "sha256": "4065359b9ba757a4c79de0a74d655627e3f80d6e1ba3233089269b82e3da6e58" },
+    { "name": "svchost.exe", "sha256": "c94f4cebfda4d1d0e61bb569838c1be2d012731b1bcc198693f514ea56e639d8" },
     { "name": "sysblend.dll", "sha256": "d88bd2b217ce3145c5dcdae690400ad9592977b159d1ffac05c7e89237f25d31" },
     { "name": "sysblend32.dll", "sha256": "20c8ebfd84276c85973dffc828909c2e14abdf2ab5ac166eb8f3092b2223ac60" },
     { "name": "syscheck.dll", "sha256": "3170310e797a9e8a4f43ec60de255103074e027f015c1a0ddadf3566891a101a" },
