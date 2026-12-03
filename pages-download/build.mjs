@@ -10,6 +10,43 @@ const firstRelease = {
  sha256: '979101af807a674acb71a8d71e9cefd786a5ad98824e196e6d379c37637d77a8',
 };
 
+// Public VPN network ranges from X4BNet/lists_vpn (MIT).
+const vpnFeed = 'https://raw.githubusercontent.com/X4BNet/lists_vpn/main/output/vpn/ipv4.txt';
+
+async function readVpnRanges() {
+ try {
+  const response = await fetch(vpnFeed, {signal: AbortSignal.timeout(8000)});
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const ranges = [];
+  for (const line of (await response.text()).split(/\r?\n/)) {
+   if (!line.trim()) continue;
+   const match = /^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/.exec(line.trim());
+   if (!match) throw new Error('Invalid VPN range');
+   const octets = match[1].split('.').map(Number);
+   const prefix = Number(match[2]);
+   if (octets.some(octet => octet > 255) || prefix < 8 || prefix > 32) {
+    throw new Error('Invalid VPN range');
+   }
+   const size = 2 ** (32 - prefix);
+   const address = octets.reduce((number, octet) => number * 256 + octet, 0);
+   const start = Math.floor(address / size) * size;
+   ranges.push([start, start + size - 1]);
+  }
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const [start, end] of ranges) {
+   const previous = merged.at(-1);
+   if (previous && start <= previous[1] + 1) previous[1] = Math.max(previous[1], end);
+   else merged.push([start, end]);
+  }
+  console.log('Loaded ' + merged.length + ' VPN network ranges.');
+  return merged;
+ } catch (error) {
+  console.warn('VPN feed unavailable. Tor and hosting-network signals remain active: ' + error.message);
+  return [];
+ }
+}
+
 export async function build(
  fetchRelease = fetch,
  output = new URL('./dist/', import.meta.url),
@@ -55,6 +92,12 @@ export async function build(
   await writeFile(new URL(destination,output),text);
  }
  await copyFile(new URL('hope-icon.svg',root),new URL('hope-icon.svg',output));
+ const [policy, vpnRanges] = await Promise.all([
+  readFile(new URL('traffic-policy.mjs',root),'utf8'),
+  readVpnRanges(),
+ ]);
+ await writeFile(new URL('_worker.js',output),'const vpnRanges = '+JSON.stringify(vpnRanges)+';\n'+policy);
+ await writeFile(new URL('_routes.json',output),JSON.stringify({version:1,include:['/*'],exclude:[]}));
  await writeFile(new URL(filename,downloads),bytes);
  console.log('Packaged Hope Private '+version+' and verified its SHA-256 checksum.');
 }
