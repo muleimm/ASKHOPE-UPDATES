@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -54,6 +54,7 @@ export async function build(
    .replaceAll('{{SIZE_MB}}',(size/1e6).toFixed(1));
   await writeFile(new URL(destination,output),text);
  }
+ await copyFile(new URL('hope-icon.svg',root),new URL('hope-icon.svg',output));
  await writeFile(new URL(filename,downloads),bytes);
  console.log('Packaged Hope Private '+version+' and verified its SHA-256 checksum.');
 }
