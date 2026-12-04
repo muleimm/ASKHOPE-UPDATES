@@ -25,14 +25,6 @@ function isListedVpn(ip) {
 export default {
  fetch(request, env) {
   const {asn, asOrganization, country} = request.cf ?? {};
-  if (country === 'KE') {
-   console.log({event: 'traffic_country_blocked', country, asn});
-   return new Response(request.method === 'HEAD' ? null : 'This site is unavailable in your region.', {
-    status: 403,
-    headers: {'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8'},
-   });
-  }
-
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   const signal = country === 'T1' ? 'tor' : isListedVpn(ip) ? 'vpn_network' :
    proxyNetwork.test(asOrganization ?? '') ? 'hosting_or_relay_network' : null;
